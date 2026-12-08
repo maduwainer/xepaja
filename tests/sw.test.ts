@@ -17,6 +17,10 @@ describe("service worker", () => {
   });
   test("sw.js usa o cache atual do shell", async () => {
     const src = await Bun.file("public/sw.js").text();
-    expect(src).toContain('CACHE = "xepaja-v19"');
+    expect(src).toContain('CACHE = "xepaja-v20"');
+  });
+  test("sw.js busca shell estatico na rede antes do cache", async () => {
+    const src = await Bun.file("public/sw.js").text();
+    expect(src).toContain('fetch(req, { cache: "no-store" })');
   });
 });

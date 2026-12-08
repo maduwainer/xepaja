@@ -1,9 +1,11 @@
 // Service worker do PWA XepaJá.
-// Estrategia: shell em cache, /api sempre na rede, /dist network-first
-// (para o watch em dev funcionar), navegacoes com fallback offline.
+// Estrategia: shell sempre da rede quando online (/ e /dist ja eram
+// network-first; styles.css, manifest e demais estaticos tambem passaram a
+// ser, para nao prender CSS de outra epoca no cache), /api sempre na rede,
+// navegacoes com fallback offline.
 // Versao do cache do shell: aumentar sempre que index.html, styles.css,
 // offline.html ou manifest mudarem, senao o SW serve o shell antigo.
-const CACHE = "xepaja-v19";
+const CACHE = "xepaja-v20";
 const SHELL = ["/", "/offline.html", "/manifest.webmanifest", "/styles.css"];
 
 self.addEventListener("install", (event) => {
@@ -79,7 +81,14 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Shell estatico (styles.css, manifest, icones, logo): prefere a rede
+  // para nao prender arquivo de outra epoca no cache; cai para o cache
+  // precarregado quando offline.
   event.respondWith(
-    caches.match(req).then((hit) => hit ?? fetch(req).catch(() => caches.match("/offline.html"))),
+    fetch(req, { cache: "no-store" }).then((res) => {
+      const copy = res.clone();
+      caches.open(CACHE).then((cache) => cache.put(req, copy));
+      return res;
+    }).catch(() => caches.match(req)),
   );
 });

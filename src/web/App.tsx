@@ -61,6 +61,19 @@ export function App() {
     };
   }, []);
 
+  useEffect(() => {
+    // PWA: o navegador so verifica atualizacao do SW em navegacoes, e o app
+    // e SPA (troca de tela nao navega). Forca a verificacao a cada tela e
+    // quando a rede volta, para nao prender shell de outra epoca no cache.
+    if (!("serviceWorker" in navigator)) return;
+    const check = () => {
+      navigator.serviceWorker.getRegistration().then((reg) => reg?.update().catch(() => {}), () => {});
+    };
+    check();
+    window.addEventListener("online", check);
+    return () => window.removeEventListener("online", check);
+  }, [view]);
+
   async function handleLogout() {
     try {
       await AuthApi.logout();
