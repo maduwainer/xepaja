@@ -129,6 +129,8 @@ Status em 2026-11-14: Minhas reservas passou a ter historico paginado, filtros p
 
 Status em 2026-11-15: Minhas reservas sem pendentes, ofertas com abas e Nova oferta em tela cheia, fotos no cadastro com trava pos-publicacao, retirada em 2 passos com previa, login novo com logo X, contadores e footer Bell8. Testes 78/78 e build ok.
 
+Status em 2026-12-08: rascunho editavel em Minhas ofertas (botao Editar reaproveita o formulario de criacao: titulo, tipo, itens, preco, datas, notas e anexar novas fotos; foto segue proibida apos publicar). PATCH de rascunho agora aceita box_description. Suite em 80 testes e build ok.
+
 Ordem sugerida, cada fase com criterio de pronto ligado aos CA:
 
 - Fase 0 fundacao (feita em 2026-10-11): layout com app React, API Hono e schema sqlite na epoca (repo achatado para a raiz em 2026-10-16 e banco migrado para PostgreSQL, ver Status) mais migrations e seeds; scripts bun para dev, teste, migrate e seed; base PWA com HTTPS, manifesto e service worker; tela offline. Criterio atingido: bun run watch sobe a API e rebuilda o front com live reload, /api/health responde, estaticos e fallback SPA funcionam, migrate abre limpo.

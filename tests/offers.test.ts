@@ -295,4 +295,65 @@ describe("ofertas", () => {
     });
     expect(good.status).toBe(201);
   });
+
+  test("rascunho sem foto recebe foto depois e publica", async () => {
+    const { cookie, itemId } = await merchantCookie();
+    const created = await app.request("/api/offers", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Cookie: cookie },
+      body: JSON.stringify({
+        title: "Abacaxi de teste",
+        kind: "item",
+        items: [{ item_id: itemId, qty_per_unit: 2 }],
+        total_units: 1,
+        price_cents: 1000,
+        ...DATES,
+        storage_notes: "",
+      }),
+    });
+    expect(created.status).toBe(201);
+    const offer = (await created.json()).offer;
+    const draft = await app.request(`/api/offers/${offer.id}/publish`, {
+      method: "POST",
+      headers: { Cookie: cookie },
+    });
+    expect(draft.status).toBe(422);
+    const form = new FormData();
+    form.set(`photo-${itemId}`, pngFile());
+    const up = await app.request(`/api/offers/${offer.id}/photos`, {
+      method: "POST",
+      headers: { Cookie: cookie },
+      body: form,
+    });
+    expect(up.status).toBe(200);
+    expect((await up.json()).offer.photos).toHaveLength(1);
+    const pub = await app.request(`/api/offers/${offer.id}/publish`, {
+      method: "POST",
+      headers: { Cookie: cookie },
+    });
+    expect(pub.status).toBe(200);
+  });
+
+  test("PATCH atualiza descricao da caixa no rascunho", async () => {
+    const { cookie, itemId } = await merchantCookie();
+    const created = await app.request("/api/offers", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Cookie: cookie },
+      body: JSON.stringify(offerBody(itemId)),
+    });
+    const offer = (await created.json()).offer;
+    const edited = await app.request(`/api/offers/${offer.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", Cookie: cookie },
+      body: JSON.stringify({ box_description: "Caixa com abacaxi e banana." }),
+    });
+    expect(edited.status).toBe(200);
+    expect((await edited.json()).offer.box_description).toBe("Caixa com abacaxi e banana.");
+    const tooLong = await app.request(`/api/offers/${offer.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", Cookie: cookie },
+      body: JSON.stringify({ box_description: "x".repeat(201) }),
+    });
+    expect(tooLong.status).toBe(400);
+  });
 });

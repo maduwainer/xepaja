@@ -526,6 +526,13 @@ offersApp.patch("/offers/:id", requireMerchant, async (c) => {
     updates.push("storage_notes = ?");
     params.push(str(body.storage_notes));
   }
+  if (body.box_description !== undefined) {
+    if (!withinLen(str(body.box_description), 200)) {
+      return c.json({ ok: false, code: "invalid_notes", message: "Descrição da caixa precisa ter até 200 caracteres." }, 400);
+    }
+    updates.push("box_description = ?");
+    params.push(str(body.box_description));
+  }
 
   if (updates.length === 0 && !itemsUpdate) {
     return c.json({ ok: false, code: "invalid_body", message: "Nada para atualizar." }, 400);
