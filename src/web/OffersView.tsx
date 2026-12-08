@@ -104,7 +104,8 @@ export function OffersView() {
     e.preventDefault();
     setError(null);
     setNotice(null);
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     const selected = catalog.filter((it) => form.get(`check-${it.id}`) === "on");
     if (selected.length === 0) {
       setError("Marque ao menos um item e informe a quantidade.");
@@ -142,24 +143,31 @@ export function OffersView() {
       storage_notes: String(form.get("notes") ?? ""),
       box_description: kind === "caixa" ? String(form.get("box_description") ?? "") : "",
     };
+    // Captura os arquivos antes do await: o evento sintetico do React e
+    // liberado apos o primeiro await e e.currentTarget vira null.
+    let caixaFiles: File[] = [];
+    const itemFiles: Array<{ key: string; file: File }> = [];
+    if (kind === "caixa") {
+      const input = formEl.querySelector('input[name="photos"]') as HTMLInputElement | null;
+      const files = input?.files ? Array.from(input.files) : [];
+      if (files.length > 3) {
+        setError("Caixa surpresa aceita até 3 imagens.");
+        return;
+      }
+      caixaFiles = files;
+    } else {
+      for (const it of selected) {
+        const inp = formEl.querySelector(`input[name="photo-${it.id}"]`) as HTMLInputElement | null;
+        const f = inp?.files?.[0];
+        if (f) itemFiles.push({ key: `photo-${it.id}`, file: f });
+      }
+    }
     setBusy(true);
     try {
       const created = await OffersApi.create(body);
       const fd = new FormData();
-      if (kind === "caixa") {
-        const input = e.currentTarget.querySelector('input[name="photos"]') as HTMLInputElement | null;
-        const files = input?.files;
-        if (files) {
-          if (files.length > 3) throw new Error("Caixa surpresa aceita até 3 imagens.");
-          for (const f of Array.from(files)) fd.append("photos", f);
-        }
-      } else {
-        for (const it of selected) {
-          const inp = e.currentTarget.querySelector(`input[name="photo-${it.id}"]`) as HTMLInputElement | null;
-          const f = inp?.files?.[0];
-          if (f) fd.append(`photo-${it.id}`, f);
-        }
-      }
+      for (const f of caixaFiles) fd.append("photos", f);
+      for (const { key, file } of itemFiles) fd.append(key, file);
       if (Array.from(fd.keys()).length > 0) {
         await OffersApi.uploadPhotos(created.offer.id, fd);
       }
