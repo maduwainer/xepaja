@@ -3,16 +3,16 @@ import type { Role, UserDTO } from "../shared/types";
 import { ApiError, AuthApi, PasswordApi, type SignupInput } from "./api";
 
 const DEMO_ACCOUNTS = [
-  { label: "Comercio banca", email: "comercio-banca@exemplo.com", password: "comercio-banca-123" },
-  { label: "Comercio feira", email: "comercio-feira@exemplo.com", password: "comercio-feira-123" },
-  { label: "Comercio padaria", email: "comercio-padaria@exemplo.com", password: "comercio-padaria-123" },
-  { label: "Cliente zeca", email: "cliente-zeca@exemplo.com", password: "cliente-zeca-123" },
-  { label: "Cliente maria", email: "cliente-maria@exemplo.com", password: "cliente-maria-123" },
-  { label: "Cliente joao", email: "cliente-joao@exemplo.com", password: "cliente-joao-123" },
-  { label: "Cliente ana", email: "cliente-ana@exemplo.com", password: "cliente-ana-123" },
-  { label: "Cliente beto", email: "cliente-beto@exemplo.com", password: "cliente-beto-123" },
-  { label: "Cliente duda", email: "cliente-duda@exemplo.com", password: "cliente-duda-123" },
-  { label: "Cliente carlos", email: "cliente-carlos@exemplo.com", password: "cliente-carlos-123" },
+  { label: "Comercio banca", email: "comercio-banca@exemplo.com", password: "123" },
+  { label: "Comercio feira", email: "comercio-feira@exemplo.com", password: "123" },
+  { label: "Comercio padaria", email: "comercio-padaria@exemplo.com", password: "123" },
+  { label: "Cliente zeca", email: "cliente-zeca@exemplo.com", password: "123" },
+  { label: "Cliente maria", email: "cliente-maria@exemplo.com", password: "123" },
+  { label: "Cliente joao", email: "cliente-joao@exemplo.com", password: "123" },
+  { label: "Cliente ana", email: "cliente-ana@exemplo.com", password: "123" },
+  { label: "Cliente beto", email: "cliente-beto@exemplo.com", password: "123" },
+  { label: "Cliente duda", email: "cliente-duda@exemplo.com", password: "123" },
+  { label: "Cliente carlos", email: "cliente-carlos@exemplo.com", password: "123" },
 ];
 
 // Mascara 000.000.000-00 para exibicao; o servidor salva so digitos (texto,

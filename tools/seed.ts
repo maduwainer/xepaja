@@ -313,13 +313,18 @@ async function ensureUser(u: SeedUser): Promise<string> {
     return signup.cookie;
   }
   if (signup.json?.code === "email_in_use") {
-    const login = await req("/api/auth/login", {
-      method: "POST",
-      body: { email: u.email, password: u.password },
-    });
-    if (login.status !== 200) fail(`login ${u.email}`, login);
-    console.log(`usuario ja existia: ${u.email}`);
-    return login.cookie;
+    // Contas antigas podem ter senha anterior ao reset geral para 123.
+    for (const pw of [u.password, "123"]) {
+      const login = await req("/api/auth/login", {
+        method: "POST",
+        body: { email: u.email, password: pw },
+      });
+      if (login.status === 200) {
+        console.log(`usuario ja existia: ${u.email}`);
+        return login.cookie;
+      }
+    }
+    return fail(`login ${u.email}`, { status: 401, json: { ok: false } });
   }
   return fail(`signup ${u.email}`, signup);
 }

@@ -133,6 +133,8 @@ Status em 2026-12-08: rascunho editavel em Minhas ofertas (botao Editar reaprove
 
 Status em 2026-12-08 (noite): SW xepaja-v20 com shell estatico network-first + update forcado a cada troca de tela e ao voltar a rede, para aba antiga nao misturar CSS de outra epoca com bundle novo. Suite em 81 testes e build ok.
 
+Status em 2026-12-08 (madrugada): senhas de demonstracao viraram 123 (botões demo, seed com fallback de login e bancos local/prod resetados; validacao de 8+ caracteres na API segue intacta).
+
 Ordem sugerida, cada fase com criterio de pronto ligado aos CA:
 
 - Fase 0 fundacao (feita em 2026-10-11): layout com app React, API Hono e schema sqlite na epoca (repo achatado para a raiz em 2026-10-16 e banco migrado para PostgreSQL, ver Status) mais migrations e seeds; scripts bun para dev, teste, migrate e seed; base PWA com HTTPS, manifesto e service worker; tela offline. Criterio atingido: bun run watch sobe a API e rebuilda o front com live reload, /api/health responde, estaticos e fallback SPA funcionam, migrate abre limpo.
