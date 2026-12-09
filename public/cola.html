@@ -3,168 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cola — XepaJá</title>
+<meta name="robots" content="noindex, nofollow">
+<title>XepaJá — Material de Estudo</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.4; color: #1a1a1a; background: #fff; max-width: 1100px; margin: 0 auto; padding: 12px; }
-  header.sheet-head { display: flex; align-items: baseline; gap: 8px; border-bottom: 2.5px solid #107C41; padding-bottom: 4px; margin-bottom: 8px; flex-wrap: wrap; }
-  header.sheet-head h1 { font-size: 20pt; color: #0B5A30; letter-spacing: .2px; }
-  header.sheet-head .sub { font-size: 9pt; color: #555; }
-  header.sheet-head .ver { margin-left: auto; font-size: 8pt; color: #555; text-align: right; }
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0 12px; align-items: start; }
-  .cols .col { min-width: 0; }
-  section { margin-bottom: 10px; }
-  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: .4px; color: #fff; background: #107C41; border-radius: 3px; padding: 3px 6px; margin-bottom: 4px; }
-  h2.warn { background: #8a5a00; }
-  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
-  th, td { text-align: left; vertical-align: top; padding: 2px 4px; border-bottom: 1px solid #e3e3e3; }
-  th { color: #0B5A30; }
-  ul { padding-left: 14px; }
-  li { margin-bottom: 2px; overflow-wrap: anywhere; }
-  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.5pt; background: #f1f4f1; border-radius: 2px; padding: 0 2px; overflow-wrap: anywhere; }
-  .k { font-weight: 700; }
-  .flow { font-size: 9pt; background: #f4f8f4; border: 1px solid #cfe0cf; border-radius: 3px; padding: 4px 6px; }
-  footer.sheet-foot { border-top: 1px solid #107C41; margin-top: 6px; padding-top: 4px; font-size: 8pt; color: #555; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  @media (max-width: 560px) {
-    table { table-layout: fixed; width: 100%; }
-    th, td { overflow-wrap: anywhere; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11px; color: #1a1a1a; margin: 0 auto; padding: 14px; line-height: 1.45; max-width: 1000px; }
+  .cover { text-align: center; border: 2px solid #107C41; border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #EAF5EE; }
+  .cover h1 { margin: 0 0 4px; font-size: 20px; color: #0B5A30; }
+  .cover p { margin: 2px 0; font-size: 11px; }
+  h2 { font-size: 13px; color: #fff; background: #107C41; padding: 6px 10px; border-radius: 6px; margin: 12px 0 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 10.5px; }
+  th { background: #0B5A30; color: #fff; text-align: left; }
+  th, td { border: 1px solid #9ec3a8; padding: 5px 6px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f2f8f3; }
+  code { font-size: 10px; background: #e8f0e9; padding: 0 3px; border-radius: 3px; overflow-wrap: anywhere; }
+  .tip { border-left: 4px solid #107C41; background: #f2f8f3; padding: 6px 10px; border-radius: 0 6px 6px 0; margin: 8px 0; }
+  ul { padding-left: 18px; margin: 4px 0; }
+  li { margin-bottom: 3px; }
+  .footer { text-align: center; font-size: 9.5px; color: #555; margin-top: 10px; border-top: 1px solid #ccc; padding-top: 6px; }
+  @media (max-width: 620px) {
+    body { font-size: 12px; }
+    table { display: block; overflow-x: auto; }
+    li, td { overflow-wrap: anywhere; }
   }
   @media print {
-    body { max-width: none; padding: 0; font-size: 8pt; }
-    @page { size: A4 portrait; margin: 9mm 8mm; }
+    body { padding: 0; }
+    h2, th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 12mm 10mm; }
   }
 </style>
 </head>
 <body>
-<header class="sheet-head">
-  <h1>XepaJá</h1>
-  <span class="sub">cola técnica — PWA de ofertas de fim de feira com retirada presencial</span>
-  <span class="ver">main 0b0fd24 · 2026-12-08<br>prod: https://xepaja.com</span>
-</header>
-<div class="cols">
-<div class="col">
+<div class="cover">
+  <h1>XepaJá — Material de Estudo</h1>
+  <p><strong>O que é + como funciona + regras + perguntas de banca</strong></p>
+  <p>PWA em produção: <strong>xepaja.com</strong> · Feira e mercearia publicam sobras baratas; vizinhos reservam e retiram no local</p>
+</div>
 
-<section>
-<h2>Stack</h2>
-<table>
-<tr><th>Camada</th><th>Tech</th></tr>
-<tr><td>Runtime</td><td>Bun 1.x (dev, teste, build, seed — nunca node direto)</td></tr>
-<tr><td>API</td><td>Hono + <span class="mono">postgres</span> (pg, pool pequeno)</td></tr>
-<tr><td>Front</td><td>React 19 SPA, <span class="mono">bun build → public/dist/main.js</span></td></tr>
-<tr><td>Banco</td><td>PostgreSQL 16-alpine (Docker, vol <span class="mono">xepaja-pgdata</span>)</td></tr>
-<tr><td>PWA</td><td>manifest + <span class="mono">sw.js</span> v20, shell network-first</td></tr>
-<tr><td>Mapa</td><td>Leaflet 1.9.4 via CDN ( SRI ) + tiles OSM</td></tr>
-<tr><td>E-mail/push</td><td>Resend (reset senha) + Web Push VAPID</td></tr>
+<h2>1 — O que é (frase de abertura)</h2>
+<div class="tip">O XepaJá combate o desperdício de alimentos no fim da feira: o comerciante publica o que sobrou por um preço baixo, o morador reserva pelo celular e retira presencialmente com um código. Sem entrega, sem pagamento online — o app organiza o encontro entre sobra e vizinho.</div>
+<ul>
+<li><strong>Problema:</strong> comida boa vai para o lixo porque o feirante não tem canal rápido para anunciar a sobra no fim do dia.</li>
+<li><strong>Para quem:</strong> feirantes e mercearias (publicam) + moradores num raio de até 100 km (reservam).</li>
+<li><strong>Proposta de valor:</strong> comerciante recupera parte do custo; consumidor come bem por pouco; menos desperdício.</li>
+</ul>
+
+<h2>2 — Jornada do comerciante</h2>
+<table><tr><th style="width:26%">Passo</th><th>O que acontece</th></tr>
+<tr><td><strong>1. Cadastro</strong></td><td>Cria conta de comerciante, cadastra o estabelecimento (feira ou mercearia) e os itens que vende (ex.: abacaxi, unidade).</td></tr>
+<tr><td><strong>2. GPS do local</strong></td><td>Vai até o ponto de venda e captura o GPS pelo celular. Sem GPS capturado, o botão Publicar fica desabilitado — é a trava que garante que a oferta existe num lugar real.</td></tr>
+<tr><td><strong>3. Rascunho</strong></td><td>Monta a oferta como rascunho: pode ser item avulso ou caixa mista, define preço, quantidade, janela de retirada e tira foto. Tudo editável enquanto for rascunho.</td></tr>
+<tr><td><strong>4. Publicar</strong></td><td>Publica: a oferta aparece no mapa para os consumidores. Depois de publicada, a foto trava (não troca nem remove) — garantia contra golpe.</td></tr>
+<tr><td><strong>5. Gerenciar</strong></td><td>Recebe solicitações, confirma ou recusa, e confirma a retirada com o código do cliente. Pode encerrar ou cancelar (cancelar exige motivo).</td></tr>
 </table>
-</section>
 
-<section>
-<h2>Repos &amp; layout</h2>
-<ul>
-<li><span class="mono">src/api/</span> Hono: auth, users, establishments, items, offers, reservations (+history), notices, push, password, db</li>
-<li><span class="mono">src/web/</span> App, AuthForm, Offers/Search/Reservation/Pickup/Incoming/Notices/Account/Establishment/Items/MapView, api.ts</li>
-<li><span class="mono">src/shared/types.ts</span> DTOs; <span class="mono">tools/</span> dev, build, seed, migrate; <span class="mono">tests/</span> 12 arquivos, 81 testes</li>
-<li><span class="mono">public/</span> index.html, styles.css, sw.js, manifest, icons, logo-x.png, cola.html; <span class="mono">data/</span> uploads, vapid.json, secrets, backups (gitignored)</li>
-</ul>
-</section>
-
-<section>
-<h2>Banco (DDL idempotente)</h2>
-<table>
-<tr><th>Tabela</th><th>Chave / notas</th></tr>
-<tr><td>users</td><td>email UNIQUE, role consumer|merchant, radius default 10, misses_since_unblock, blocked_until</td></tr>
-<tr><td>establishments</td><td>owner_id → users; gps_lat/lng + gps_captured_at (GPS obrigatório p/ publicar)</td></tr>
-<tr><td>items</td><td>establishment_id → establishments; name, unit</td></tr>
-<tr><td>offers</td><td>state: rascunho|publicada|esgotada|encerrada|cancelada|expirada; kind item|caixa; price_cents, total_units, photo_path (capa), box_description, 3 janelas TIMESTAMPTZ + snapshot endereço/GPS</td></tr>
-<tr><td>offer_items</td><td>PK (offer_id, item_id), qty_per_unit; item FK RESTRICT (em uso → 409)</td></tr>
-<tr><td>offer_photos</td><td>offer_id, item_id NULL, path, position; 1/item, ≤3/caixa</td></tr>
-<tr><td>reservations</td><td>state pendente|confirmada|recusada|retirada|cancelada|expirada; idempotency_key UNIQUE; pickup_code_hash + pickup_code_encrypted; snapshot JSONB; pending_expires_at</td></tr>
-<tr><td>sessions</td><td>token_hash UNIQUE (SHA-256 do token), cookie 7 dias</td></tr>
-<tr><td>notices / push_subscriptions / password_resets / audit_log</td><td>avisos internos; endpoint+p256dh+auth; token uso único c/ expiração; trilha (entidade, ação, agente)</td></tr>
+<h2>3 — Jornada do consumidor</h2>
+<table><tr><th style="width:26%">Passo</th><th>O que acontece</th></tr>
+<tr><td><strong>1. Busca no mapa</strong></td><td>Permite a localização uma vez e vê as ofertas perto, com distância em km e janela de retirada. A posição dele nunca é salva.</td></tr>
+<tr><td><strong>2. Reserva</strong></td><td>Reserva 1 unidade e recebe um código de retirada. Só pode ter 1 reserva ativa por vez.</td></tr>
+<tr><td><strong>3. Retirada</strong></td><td>Vai ao local dentro da janela, informa o código, o comerciante confirma. Se não for buscar, conta como falta.</td></tr>
+<tr><td><strong>4. Histórico e avisos</strong></td><td>Acompanha reservas passadas e recebe avisos (confirmação, recusa, cancelamento, bloqueio).</td></tr>
 </table>
-<div class="flow">Transações com <span class="mono">SELECT … FOR UPDATE</span> na oferta (sem overbooking). Datas TIMESTAMPTZ → ISO. Expiração <span class="k">preguiçosa</span> (lazy, em cada leitura/escrita, sem runner).</div>
-</section>
 
-<section>
-<h2>API (prefixo /api)</h2>
-<table>
-<tr><th>Método</th><th>Rota</th></tr>
-<tr><td>POST</td><td>/auth/signup|login|logout, /push/subscribe, /password/forgot|reset</td></tr>
-<tr><td>GET</td><td>/auth/me, /health, /offers/nearby, /offers/:id, /offers/:id/photo, /offer-photos/:id</td></tr>
-<tr><td>CRUD</td><td>/establishments, /items, /offers (POST cria rascunho), /users/me</td></tr>
-<tr><td>POST</td><td>/offers/:id/publish|encerrar|cancel, /offers/:id/photo|photos</td></tr>
-<tr><td></td><td>/reservations (cria), :id/cancel, /incoming, /incoming/:id/merchant-cancel|decide, /pickup/confirm, /notices</td></tr>
-<tr><td>PATCH</td><td>/offers/:id (rascunho: tudo; com reservas: só notas/desc; foto só via endpoint, só rascunho)</td></tr>
+<h2>4 — O mapa: coração do negócio</h2>
+<div class="tip">Tudo no XepaJá gira em torno de <strong>proximidade</strong>: a comida é perecível e a retirada é presencial, então só faz sentido mostrar o que dá para buscar a tempo. O mapa é o filtro principal do app.</div>
+<ul>
+<li><strong>GPS do comerciante</strong> é capturado no ponto de venda e carimbado na oferta (latitude, longitude, endereço). É a âncora de confiança: a oferta existe naquele lugar.</li>
+<li><strong>Posição do consumidor</strong> é usada só na hora da busca, com permissão, e descartada em seguida — não há rastreamento nem endereço residencial guardado.</li>
+<li><strong>Cálculo de distância:</strong> o servidor filtra primeiro por um retângulo aproximado (rápido, no banco) e depois calcula a distância exata pela fórmula de Haversine, mostrando só ofertas dentro do raio escolhido (10 a 100 km, padrão 10).</li>
+<li><strong>Visual:</strong> mapa com pins (biblioteca Leaflet + mapa aberto OpenStreetMap); cada pin abre o detalhe. Sem internet para o mapa, aparece texto no lugar e o resto do app continua funcionando.</li>
+</ul>
+
+<h2>5 — Regras de negócio (o que a banca mais pergunta)</h2>
+<table><tr><th style="width:24%">Tema</th><th>Regra</th><th>Por quê</th></tr>
+<tr><td><strong>Uma reserva por vez</strong></td><td>Consumidor só tem 1 reserva ativa; nova tentativa é bloqueada no servidor.</td><td>Evita que uma pessoa segure o estoque de vários vendedores ao mesmo tempo.</td></tr>
+<tr><td><strong>Sem overbooking</strong></td><td>A reserva trava a oferta no banco durante a operação (transação com trava de linha).</td><td>Dois cliques simultâneos na última unidade: só um vira reserva.</td></tr>
+<tr><td><strong>Faltas e bloqueio</strong></td><td>1ª reserva é confirmada direto; com 1–2 faltas, a próxima fica pendente para o comerciante decidir; na 3ª falta, bloqueio de 10 dias.</td><td>Quem falta prejudica o vendedor (segurou comida que estraga); o bloqueio educa sem expulsar de primeira.</td></tr>
+<tr><td><strong>Tolerâncias</strong></td><td>30 min para o comerciante decidir pendências; tolerância de 15 min no registro da retirada.</td><td>Feira é ambiente real: atraso curto não pode virar punição automática.</td></tr>
+<tr><td><strong>Código de retirada</strong></td><td>Código único, de uso único, por reserva; guardado de forma que nem o banco expõe o código puro.</td><td>É a "chave" que prova que quem retirou é quem reservou.</td></tr>
+<tr><td><strong>Foto trava ao publicar</strong></td><td>Rascunho edita tudo, inclusive fotos; publicada, a foto não muda mais.</td><td>Impede o golpe de anunciar com foto bonita e entregar outra coisa.</td></tr>
+<tr><td><strong>Foto e GPS obrigatórios</strong></td><td>Publicar exige ao menos 1 foto + GPS capturado + item com quantidade + datas coerentes.</td><td>Oferta sem foto ou sem lugar não gera confiança para sair de casa.</td></tr>
+<tr><td><strong>Snapshot da reserva</strong></td><td>Reserva guarda cópia de preço, endereço e composição da oferta naquele instante.</td><td>Se o comerciante editar depois, o combinado com o cliente continua valendo.</td></tr>
+<tr><td><strong>Cancelamento</strong></td><td>Recusar ou cancelar exige motivo; cancelar oferta encerra as reservas sem marcar falta e avisa todo mundo.</td><td>Transparência: ninguém é punido por decisão do outro lado.</td></tr>
+<tr><td><strong>Expiração preguiçosa</strong></td><td>Ofertas e reservas vencem sozinhas ao passar da janela (verificado a cada acesso, sem programa rodando).</td><td>Comida fora da janela não pode continuar reservável; simples e sem infraestrutura extra.</td></tr>
 </table>
-</section>
 
-</div>
-<div class="col">
+<h2>6 — Tecnologia em uma frase cada</h2>
+<table><tr><th style="width:26%">Peça</th><th>Papel no projeto</th></tr>
+<tr><td><strong>Bun + Hono (API)</strong></td><td>Servidor leve em JavaScript que atende o app e o banco; roda na VPS.</td></tr>
+<tr><td><strong>React (tela)</strong></td><td>Interface de tela única com abas (Buscar, Ofertas, Reservas…); instala como PWA no celular.</td></tr>
+<tr><td><strong>PostgreSQL (banco)</strong></td><td>Guarda usuários, ofertas, reservas e avisos em tabelas relacionadas; trava de linha evita venda dupla.</td></tr>
+<tr><td><strong>PWA + service worker</strong></td><td>App instalável sem loja; o worker garante que o código carregado seja sempre o atual.</td></tr>
+<tr><td><strong>Leaflet + OpenStreetMap</strong></td><td>Mapa gratuito e aberto, sem depender de Google Maps pago.</td></tr>
+<tr><td><strong>E-mail + push (Resend/VAPID)</strong></td><td>Recuperação de senha por e-mail e avisos no celular; avisos internos cobrem quem nega permissão.</td></tr>
+<tr><td><strong>Docker + VPS + Cloudflare</strong></td><td>Banco e app em contêineres na nuvem, com entrega acelerada e certificado grátis.</td></tr>
+</table>
 
-<section>
-<h2>Mapa — core do negócio</h2>
-<ul>
-<li><span class="k">GPS do estabelecimento:</span> capturado no local via Geolocation antes de publicar (<span class="mono">can_publish=false</span> sem GPS); vale p/ ofertas futuras; reservas guardam snapshot (local, preço, composição).</li>
-<li><span class="k">Posição do consumidor:</span> só no momento da busca, via permissão; <span class="k">nunca persistida</span>, nunca endereço residencial.</li>
-<li><span class="k">Busca:</span> <span class="mono">GET /api/offers/nearby?lat&amp;lng&amp;radius_km</span> → bbox no SQL (<span class="mono">±raio/111</span>, lng corrigido pelo cosseno) + haversine no servidor, filtra <span class="mono">distância ≤ raio</span> (10–100 km, padrão 10).</li>
-<li><span class="k">Render:</span> <span class="mono">&lt;MapView center markers zoom/&gt;</span> — Leaflet global <span class="mono">window.L</span>, tiles <span class="mono">tile.openstreetmap.org</span> (atribuição OSM), pin por oferta + ponto de retirada; <span class="mono">invalidateSize</span> pós-mount; sem CDN/tiles → texto, app segue.</li>
-<li>Detalhe da oferta, busca e estabelecimento usam o mesmo componente.</li>
-</ul>
-</section>
+<h2>7 — Limites de hoje e próximos passos</h2>
+<table><tr><th style="width:30%">Limite atual</th><th>Próximo passo (resposta pronta)</th></tr>
+<tr><td>Sem pagamento nem entrega no app</td><td>Decisão de escopo: pagamento presencial reduz fraude e custo; integração com Pix é evolução natural.</td></tr>
+<tr><td>Sem funcionamento offline real</td><td>Reserva exige confirmação online para não vender a mesma unidade duas vezes; só leitura poderia ir offline.</td></tr>
+<tr><td>Sem rastreio do entregador / chat</td><td>Retirada presencial dispensa; chat comerciante–cliente é melhoria futura.</td></tr>
+<tr><td>Raio mínimo de 10 km</td><td>Parâmetro atual; pode baixar para bairros densos sem mudar a arquitetura.</td></tr>
+<tr><td>Fotos sem moderação automática</td><td>Hoje a trava é a foto imutável; moderação/validação de imagem é próximo passo.</td></tr>
+</table>
 
-<section>
-<h2>Regras que não quebram</h2>
-<ul>
-<li>1 reserva ativa (pendente|confirmada) por consumidor + bloqueio 10 dias no servidor.</li>
-<li>Sem faltas → confirmada direto; 1–2 faltas → pendente 30 min (decide comerciante, sem passar do fim da retirada).</li>
-<li>Tolerância 15 min p/ registro; expirou sem registro = falta; 3ª falta = bloqueio 10 dias.</li>
-<li>Código de retirada único, uso único; entrega até 15 min após a janela não gera falta.</li>
-<li>Publicar exige: rascunho + foto + ≥1 item c/ qtd&gt;0 (+ descrição se caixa, datas coerentes).</li>
-<li>Recusa/cancel exige motivo; cancela oferta = encerra pendentes/confirmadas sem falta + avisa.</li>
-<li>Recuperação: código 5 chars, uso único, sem revelar se e-mail existe; mata sessões antigas.</li>
-</ul>
-</section>
+<h2>8 — Perguntas prováveis da banca</h2>
+<table><tr><th style="width:4%">Nº</th><th style="width:40%">Pergunta</th><th>Resposta curta</th></tr>
+<tr><td>1</td><td>Por que PWA e não aplicativo de loja?</td><td>Instala pelo navegador sem publicar em loja, atualiza sozinho e custa zero; feirante e cliente entram por link.</td></tr>
+<tr><td>2</td><td>Como evitam vender a mesma unidade duas vezes?</td><td>Transação no banco com trava na linha da oferta: a segunda reserva simultânea encontra estoque zerado e é recusada.</td></tr>
+<tr><td>3</td><td>E se o consumidor reservar e não aparecer?</td><td>Conta como falta; com 3 faltas ele é bloqueado por 10 dias. O comerciante também pode recusar pendentes.</td></tr>
+<tr><td>4</td><td>Como o app sabe o que está perto?</td><td>GPS do ponto de venda + posição temporária do consumidor; o servidor calcula a distância (Haversine) e filtra pelo raio.</td></tr>
+<tr><td>5</td><td>E a privacidade da localização (LGPD)?</td><td>Só o ponto comercial é persistido; a posição do consumidor vive só na memória da tela de busca e é descartada.</td></tr>
+<tr><td>6</td><td>Por que a foto não pode trocar depois de publicar?</td><td>Para o anúncio não mudar depois que o cliente decidiu sair de casa — trava contra golpe.</td></tr>
+<tr><td>7</td><td>Por que não tem pagamento online?</td><td>Escopo do MVP: pagamento presencial elimina intermediador, taxas e estorno; Pix integrado é trabalho futuro.</td></tr>
+<tr><td>8</td><td>O que acontece quando a janela da oferta passa?</td><td>Ela expira sozinha (verificação a cada acesso) e sai do mapa; reservas não retiradas viram falta.</td></tr>
+<tr><td>9</td><td>Como o comerciante prova que entregou?</td><td>Confirmando a retirada com o código único do cliente; o código só vale uma vez.</td></tr>
+<tr><td>10</td><td>Por que raio mínimo de 10 km e não menos?</td><td>Parâmetro inicial para cobrir feiras da região; pode ser reduzido sem mudar a arquitetura.</td></tr>
+<tr><td>11</td><td>Como testaram?</td><td>81 testes automatizados (regras, API, banco) + roteiro de QA no navegador — desktop, mobile 320 px e fluxo de publicar, reservar e retirar.</td></tr>
+<tr><td>12</td><td>O que falta para crescer?</td><td>Pagamento Pix, chat, moderação de fotos, busca por bairro e painel do comerciante — todos evoluem sobre a mesma base.</td></tr>
+</table>
 
-</div>
-<div class="col">
-
-<section>
-<h2>Fotos · PWA · Push</h2>
-<ul>
-<li>Fotos em <span class="mono">data/uploads</span> (só path no banco); ≤5 MB, jpeg|png|webp; 1/item, ≤3/caixa; 1ª vira capa; <span class="k">imutável após publicar</span>.</li>
-<li>SW v20: shell em cache + <span class="k">network-first</span> p/ <span class="mono">/</span>, <span class="mono">/dist</span> e estáticos; <span class="mono">update()</span> a cada troca de tela; bump <span class="mono">CACHE</span> a cada mudança de shell.</li>
-<li>Push VAPID (<span class="mono">data/vapid.json</span>) + avisos internos p/ todo evento; sem permissão, só internos.</li>
-<li>Login demo (só localhost) + seed idempotente <span class="mono">bun run seed</span> (janelas relativas ao agora).</li>
-</ul>
-</section>
-
-<section>
-<h2>Deploy &amp; comandos</h2>
-<ul>
-<li>Compose: <span class="mono">db</span> (pg16, healthcheck) + <span class="mono">app</span> (bun, :3000). Local: <span class="mono">up -d db</span> + <span class="mono">bun run watch</span>.</li>
-<li>VPS Contabo (/opt/xepaja): <span class="mono">-f compose.yaml -f compose.prod.yaml up -d --build</span>; app na rede externa <span class="mono">edge</span>, sem publicar 3000; Caddy central faz TLS + reverse_proxy; www → 301 apex.</li>
-<li>Cloudflare (proxied, SSL strict): <span class="k">purge_everything da zona a cada deploy</span> (edge cacheia estáticos 4h).</li>
-<li><span class="mono">bun run dev|watch|watch:api|watch:web|build|seed|test|db:migrate</span> · <span class="mono">bun run check</span> (tsc) · teste recria <span class="mono">xepaja_test</span>.</li>
-<li>Backup: <span class="mono">pg_dump -Fc</span> + <span class="mono">data/</span> + <span class="mono">.env</span> em <span class="mono">/opt/backups/xepaja/</span>; túnel PG via SSH p/ acesso local.</li>
-</ul>
-</section>
-
-<section>
-<h2 class="warn">Limitações</h2>
-<ul>
-<li>Sem offline real: só tela de indisponibilidade; reserva exige confirmação online.</li>
-<li>Sem tracking contínuo; raio mínimo 10 km; precisão depende do GPS do aparelho.</li>
-<li>Tiles e CDN Leaflet de terceiros (OSM tem política de uso; sem rede, sem mapa).</li>
-<li>Expiração preguiçosa: sem tráfego, transição atrasa até o próximo acesso.</li>
-<li>Bundle sem hash no nome (<span class="mono">main.js</span> fixo) — depende de purge do edge.</li>
-<li>Fotos servidas pelo próprio bun, sem CDN; sem processamento de pagamento/entrega (presencial, fora do app).</li>
-<li>Seed/demo e resets de senha demo convivem no mesmo banco em dev.</li>
-</ul>
-</section>
-
-</div>
-</div>
-<footer class="sheet-foot"><span>XepaJá — cola técnica (vale o código do repo).</span><span>xepaja.com/cola.html</span></footer>
+<div class="footer">XepaJá — material de estudo (vale o código do repo) · xepaja.com/cola.html</div>
 </body>
 </html>
