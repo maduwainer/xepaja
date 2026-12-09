@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cola — XepaJá</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.4; color: #1a1a1a; background: #fff; max-width: 1100px; margin: 0 auto; padding: 12px; }
+  header.sheet-head { display: flex; align-items: baseline; gap: 8px; border-bottom: 2.5px solid #107C41; padding-bottom: 4px; margin-bottom: 8px; flex-wrap: wrap; }
+  header.sheet-head h1 { font-size: 20pt; color: #0B5A30; letter-spacing: .2px; }
+  header.sheet-head .sub { font-size: 9pt; color: #555; }
+  header.sheet-head .ver { margin-left: auto; font-size: 8pt; color: #555; text-align: right; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0 12px; align-items: start; }
+  .cols .col { min-width: 0; }
+  section { margin-bottom: 10px; }
+  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: .4px; color: #fff; background: #107C41; border-radius: 3px; padding: 3px 6px; margin-bottom: 4px; }
+  h2.warn { background: #8a5a00; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th, td { text-align: left; vertical-align: top; padding: 2px 4px; border-bottom: 1px solid #e3e3e3; }
+  th { color: #0B5A30; }
+  ul { padding-left: 14px; }
+  li { margin-bottom: 2px; overflow-wrap: anywhere; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.5pt; background: #f1f4f1; border-radius: 2px; padding: 0 2px; overflow-wrap: anywhere; }
+  .k { font-weight: 700; }
+  .flow { font-size: 9pt; background: #f4f8f4; border: 1px solid #cfe0cf; border-radius: 3px; padding: 4px 6px; }
+  footer.sheet-foot { border-top: 1px solid #107C41; margin-top: 6px; padding-top: 4px; font-size: 8pt; color: #555; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  @media (max-width: 560px) {
+    table { table-layout: fixed; width: 100%; }
+    th, td { overflow-wrap: anywhere; }
+  }
+  @media print {
+    body { max-width: none; padding: 0; font-size: 8pt; }
+    @page { size: A4 portrait; margin: 9mm 8mm; }
+  }
+</style>
+</head>
+<body>
+<header class="sheet-head">
+  <h1>XepaJá</h1>
+  <span class="sub">cola técnica — PWA de ofertas de fim de feira com retirada presencial</span>
+  <span class="ver">main 0b0fd24 · 2026-12-08<br>prod: https://xepaja.com</span>
+</header>
+<div class="cols">
+<div class="col">
+
+<section>
+<h2>Stack</h2>
+<table>
+<tr><th>Camada</th><th>Tech</th></tr>
+<tr><td>Runtime</td><td>Bun 1.x (dev, teste, build, seed — nunca node direto)</td></tr>
+<tr><td>API</td><td>Hono + <span class="mono">postgres</span> (pg, pool pequeno)</td></tr>
+<tr><td>Front</td><td>React 19 SPA, <span class="mono">bun build → public/dist/main.js</span></td></tr>
+<tr><td>Banco</td><td>PostgreSQL 16-alpine (Docker, vol <span class="mono">xepaja-pgdata</span>)</td></tr>
+<tr><td>PWA</td><td>manifest + <span class="mono">sw.js</span> v20, shell network-first</td></tr>
+<tr><td>Mapa</td><td>Leaflet 1.9.4 via CDN ( SRI ) + tiles OSM</td></tr>
+<tr><td>E-mail/push</td><td>Resend (reset senha) + Web Push VAPID</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Repos &amp; layout</h2>
+<ul>
+<li><span class="mono">src/api/</span> Hono: auth, users, establishments, items, offers, reservations (+history), notices, push, password, db</li>
+<li><span class="mono">src/web/</span> App, AuthForm, Offers/Search/Reservation/Pickup/Incoming/Notices/Account/Establishment/Items/MapView, api.ts</li>
+<li><span class="mono">src/shared/types.ts</span> DTOs; <span class="mono">tools/</span> dev, build, seed, migrate; <span class="mono">tests/</span> 12 arquivos, 81 testes</li>
+<li><span class="mono">public/</span> index.html, styles.css, sw.js, manifest, icons, logo-x.png, cola.html; <span class="mono">data/</span> uploads, vapid.json, secrets, backups (gitignored)</li>
+</ul>
+</section>
+
+<section>
+<h2>Banco (DDL idempotente)</h2>
+<table>
+<tr><th>Tabela</th><th>Chave / notas</th></tr>
+<tr><td>users</td><td>email UNIQUE, role consumer|merchant, radius default 10, misses_since_unblock, blocked_until</td></tr>
+<tr><td>establishments</td><td>owner_id → users; gps_lat/lng + gps_captured_at (GPS obrigatório p/ publicar)</td></tr>
+<tr><td>items</td><td>establishment_id → establishments; name, unit</td></tr>
+<tr><td>offers</td><td>state: rascunho|publicada|esgotada|encerrada|cancelada|expirada; kind item|caixa; price_cents, total_units, photo_path (capa), box_description, 3 janelas TIMESTAMPTZ + snapshot endereço/GPS</td></tr>
+<tr><td>offer_items</td><td>PK (offer_id, item_id), qty_per_unit; item FK RESTRICT (em uso → 409)</td></tr>
+<tr><td>offer_photos</td><td>offer_id, item_id NULL, path, position; 1/item, ≤3/caixa</td></tr>
+<tr><td>reservations</td><td>state pendente|confirmada|recusada|retirada|cancelada|expirada; idempotency_key UNIQUE; pickup_code_hash + pickup_code_encrypted; snapshot JSONB; pending_expires_at</td></tr>
+<tr><td>sessions</td><td>token_hash UNIQUE (SHA-256 do token), cookie 7 dias</td></tr>
+<tr><td>notices / push_subscriptions / password_resets / audit_log</td><td>avisos internos; endpoint+p256dh+auth; token uso único c/ expiração; trilha (entidade, ação, agente)</td></tr>
+</table>
+<div class="flow">Transações com <span class="mono">SELECT … FOR UPDATE</span> na oferta (sem overbooking). Datas TIMESTAMPTZ → ISO. Expiração <span class="k">preguiçosa</span> (lazy, em cada leitura/escrita, sem runner).</div>
+</section>
+
+<section>
+<h2>API (prefixo /api)</h2>
+<table>
+<tr><th>Método</th><th>Rota</th></tr>
+<tr><td>POST</td><td>/auth/signup|login|logout, /push/subscribe, /password/forgot|reset</td></tr>
+<tr><td>GET</td><td>/auth/me, /health, /offers/nearby, /offers/:id, /offers/:id/photo, /offer-photos/:id</td></tr>
+<tr><td>CRUD</td><td>/establishments, /items, /offers (POST cria rascunho), /users/me</td></tr>
+<tr><td>POST</td><td>/offers/:id/publish|encerrar|cancel, /offers/:id/photo|photos</td></tr>
+<tr><td></td><td>/reservations (cria), :id/cancel, /incoming, /incoming/:id/merchant-cancel|decide, /pickup/confirm, /notices</td></tr>
+<tr><td>PATCH</td><td>/offers/:id (rascunho: tudo; com reservas: só notas/desc; foto só via endpoint, só rascunho)</td></tr>
+</table>
+</section>
+
+</div>
+<div class="col">
+
+<section>
+<h2>Mapa — core do negócio</h2>
+<ul>
+<li><span class="k">GPS do estabelecimento:</span> capturado no local via Geolocation antes de publicar (<span class="mono">can_publish=false</span> sem GPS); vale p/ ofertas futuras; reservas guardam snapshot (local, preço, composição).</li>
+<li><span class="k">Posição do consumidor:</span> só no momento da busca, via permissão; <span class="k">nunca persistida</span>, nunca endereço residencial.</li>
+<li><span class="k">Busca:</span> <span class="mono">GET /api/offers/nearby?lat&amp;lng&amp;radius_km</span> → bbox no SQL (<span class="mono">±raio/111</span>, lng corrigido pelo cosseno) + haversine no servidor, filtra <span class="mono">distância ≤ raio</span> (10–100 km, padrão 10).</li>
+<li><span class="k">Render:</span> <span class="mono">&lt;MapView center markers zoom/&gt;</span> — Leaflet global <span class="mono">window.L</span>, tiles <span class="mono">tile.openstreetmap.org</span> (atribuição OSM), pin por oferta + ponto de retirada; <span class="mono">invalidateSize</span> pós-mount; sem CDN/tiles → texto, app segue.</li>
+<li>Detalhe da oferta, busca e estabelecimento usam o mesmo componente.</li>
+</ul>
+</section>
+
+<section>
+<h2>Regras que não quebram</h2>
+<ul>
+<li>1 reserva ativa (pendente|confirmada) por consumidor + bloqueio 10 dias no servidor.</li>
+<li>Sem faltas → confirmada direto; 1–2 faltas → pendente 30 min (decide comerciante, sem passar do fim da retirada).</li>
+<li>Tolerância 15 min p/ registro; expirou sem registro = falta; 3ª falta = bloqueio 10 dias.</li>
+<li>Código de retirada único, uso único; entrega até 15 min após a janela não gera falta.</li>
+<li>Publicar exige: rascunho + foto + ≥1 item c/ qtd&gt;0 (+ descrição se caixa, datas coerentes).</li>
+<li>Recusa/cancel exige motivo; cancela oferta = encerra pendentes/confirmadas sem falta + avisa.</li>
+<li>Recuperação: código 5 chars, uso único, sem revelar se e-mail existe; mata sessões antigas.</li>
+</ul>
+</section>
+
+</div>
+<div class="col">
+
+<section>
+<h2>Fotos · PWA · Push</h2>
+<ul>
+<li>Fotos em <span class="mono">data/uploads</span> (só path no banco); ≤5 MB, jpeg|png|webp; 1/item, ≤3/caixa; 1ª vira capa; <span class="k">imutável após publicar</span>.</li>
+<li>SW v20: shell em cache + <span class="k">network-first</span> p/ <span class="mono">/</span>, <span class="mono">/dist</span> e estáticos; <span class="mono">update()</span> a cada troca de tela; bump <span class="mono">CACHE</span> a cada mudança de shell.</li>
+<li>Push VAPID (<span class="mono">data/vapid.json</span>) + avisos internos p/ todo evento; sem permissão, só internos.</li>
+<li>Login demo (só localhost) + seed idempotente <span class="mono">bun run seed</span> (janelas relativas ao agora).</li>
+</ul>
+</section>
+
+<section>
+<h2>Deploy &amp; comandos</h2>
+<ul>
+<li>Compose: <span class="mono">db</span> (pg16, healthcheck) + <span class="mono">app</span> (bun, :3000). Local: <span class="mono">up -d db</span> + <span class="mono">bun run watch</span>.</li>
+<li>VPS Contabo (/opt/xepaja): <span class="mono">-f compose.yaml -f compose.prod.yaml up -d --build</span>; app na rede externa <span class="mono">edge</span>, sem publicar 3000; Caddy central faz TLS + reverse_proxy; www → 301 apex.</li>
+<li>Cloudflare (proxied, SSL strict): <span class="k">purge_everything da zona a cada deploy</span> (edge cacheia estáticos 4h).</li>
+<li><span class="mono">bun run dev|watch|watch:api|watch:web|build|seed|test|db:migrate</span> · <span class="mono">bun run check</span> (tsc) · teste recria <span class="mono">xepaja_test</span>.</li>
+<li>Backup: <span class="mono">pg_dump -Fc</span> + <span class="mono">data/</span> + <span class="mono">.env</span> em <span class="mono">/opt/backups/xepaja/</span>; túnel PG via SSH p/ acesso local.</li>
+</ul>
+</section>
+
+<section>
+<h2 class="warn">Limitações</h2>
+<ul>
+<li>Sem offline real: só tela de indisponibilidade; reserva exige confirmação online.</li>
+<li>Sem tracking contínuo; raio mínimo 10 km; precisão depende do GPS do aparelho.</li>
+<li>Tiles e CDN Leaflet de terceiros (OSM tem política de uso; sem rede, sem mapa).</li>
+<li>Expiração preguiçosa: sem tráfego, transição atrasa até o próximo acesso.</li>
+<li>Bundle sem hash no nome (<span class="mono">main.js</span> fixo) — depende de purge do edge.</li>
+<li>Fotos servidas pelo próprio bun, sem CDN; sem processamento de pagamento/entrega (presencial, fora do app).</li>
+<li>Seed/demo e resets de senha demo convivem no mesmo banco em dev.</li>
+</ul>
+</section>
+
+</div>
+</div>
+<footer class="sheet-foot"><span>XepaJá — cola técnica (vale o código do repo).</span><span>xepaja.com/cola.html</span></footer>
+</body>
+</html>

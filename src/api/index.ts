@@ -47,6 +47,7 @@ app.use(
 app.use("/sw.js", serveStatic({ path: "./public/sw.js" }));
 app.use("/offline.html", serveStatic({ path: "./public/offline.html" }));
 app.use("/logo-x.png", serveStatic({ path: "./public/logo-x.png" }));
+app.use("/cola.html", serveStatic({ path: "./public/cola.html" }));
 app.get("/", serveStatic({ path: "./public/index.html" }));
 
 // Fallback SPA: qualquer GET fora de /api volta para o shell do app.
